@@ -1,0 +1,18 @@
+# infra/docker-compose.yml
+#version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: inventory-db
+    environment:
+      - POSTGRES_DB=inventory
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+    ports:
+      - '5434:5432'
+    volumes:
+      - inventory_db_data:/var/lib/postgresql/data
+
+volumes:
+  inventory_db_data:
